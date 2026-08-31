@@ -1,0 +1,135 @@
+# HELP inferpilot_requests_total Total gateway requests
+# TYPE inferpilot_requests_total counter
+inferpilot_requests_total{model="toolalign-sft-v3",status="ok"} 594.0
+# HELP inferpilot_requests_created Total gateway requests
+# TYPE inferpilot_requests_created gauge
+inferpilot_requests_created{model="toolalign-sft-v3",status="ok"} 1.788108202538538e+09
+# HELP inferpilot_request_latency_seconds End-to-end request latency
+# TYPE inferpilot_request_latency_seconds histogram
+inferpilot_request_latency_seconds_bucket{le="0.005",model="toolalign-sft-v3"} 0.0
+inferpilot_request_latency_seconds_bucket{le="0.01",model="toolalign-sft-v3"} 0.0
+inferpilot_request_latency_seconds_bucket{le="0.025",model="toolalign-sft-v3"} 0.0
+inferpilot_request_latency_seconds_bucket{le="0.05",model="toolalign-sft-v3"} 0.0
+inferpilot_request_latency_seconds_bucket{le="0.075",model="toolalign-sft-v3"} 0.0
+inferpilot_request_latency_seconds_bucket{le="0.1",model="toolalign-sft-v3"} 0.0
+inferpilot_request_latency_seconds_bucket{le="0.25",model="toolalign-sft-v3"} 18.0
+inferpilot_request_latency_seconds_bucket{le="0.5",model="toolalign-sft-v3"} 75.0
+inferpilot_request_latency_seconds_bucket{le="0.75",model="toolalign-sft-v3"} 157.0
+inferpilot_request_latency_seconds_bucket{le="1.0",model="toolalign-sft-v3"} 194.0
+inferpilot_request_latency_seconds_bucket{le="2.5",model="toolalign-sft-v3"} 360.0
+inferpilot_request_latency_seconds_bucket{le="5.0",model="toolalign-sft-v3"} 467.0
+inferpilot_request_latency_seconds_bucket{le="7.5",model="toolalign-sft-v3"} 515.0
+inferpilot_request_latency_seconds_bucket{le="10.0",model="toolalign-sft-v3"} 570.0
+inferpilot_request_latency_seconds_bucket{le="+Inf",model="toolalign-sft-v3"} 594.0
+inferpilot_request_latency_seconds_count{model="toolalign-sft-v3"} 594.0
+inferpilot_request_latency_seconds_sum{model="toolalign-sft-v3"} 1763.390019100072
+# HELP inferpilot_request_latency_seconds_created End-to-end request latency
+# TYPE inferpilot_request_latency_seconds_created gauge
+inferpilot_request_latency_seconds_created{model="toolalign-sft-v3"} 1.7881082025385613e+09
+# HELP inferpilot_ttft_seconds Time to first token or complete fallback
+# TYPE inferpilot_ttft_seconds histogram
+inferpilot_ttft_seconds_bucket{le="0.005",model="toolalign-sft-v3"} 0.0
+inferpilot_ttft_seconds_bucket{le="0.01",model="toolalign-sft-v3"} 0.0
+inferpilot_ttft_seconds_bucket{le="0.025",model="toolalign-sft-v3"} 33.0
+inferpilot_ttft_seconds_bucket{le="0.05",model="toolalign-sft-v3"} 42.0
+inferpilot_ttft_seconds_bucket{le="0.075",model="toolalign-sft-v3"} 55.0
+inferpilot_ttft_seconds_bucket{le="0.1",model="toolalign-sft-v3"} 70.0
+inferpilot_ttft_seconds_bucket{le="0.25",model="toolalign-sft-v3"} 153.0
+inferpilot_ttft_seconds_bucket{le="0.5",model="toolalign-sft-v3"} 258.0
+inferpilot_ttft_seconds_bucket{le="0.75",model="toolalign-sft-v3"} 290.0
+inferpilot_ttft_seconds_bucket{le="1.0",model="toolalign-sft-v3"} 316.0
+inferpilot_ttft_seconds_bucket{le="2.5",model="toolalign-sft-v3"} 415.0
+inferpilot_ttft_seconds_bucket{le="5.0",model="toolalign-sft-v3"} 492.0
+inferpilot_ttft_seconds_bucket{le="7.5",model="toolalign-sft-v3"} 546.0
+inferpilot_ttft_seconds_bucket{le="10.0",model="toolalign-sft-v3"} 593.0
+inferpilot_ttft_seconds_bucket{le="+Inf",model="toolalign-sft-v3"} 594.0
+inferpilot_ttft_seconds_count{model="toolalign-sft-v3"} 594.0
+inferpilot_ttft_seconds_sum{model="toolalign-sft-v3"} 1274.2066393000568
+# HELP inferpilot_ttft_seconds_created Time to first token or complete fallback
+# TYPE inferpilot_ttft_seconds_created gauge
+inferpilot_ttft_seconds_created{model="toolalign-sft-v3"} 1.7881082025386035e+09
+# HELP inferpilot_tpot_seconds Mean time per output token after the first streamed token
+# TYPE inferpilot_tpot_seconds histogram
+inferpilot_tpot_seconds_bucket{le="0.005",model="toolalign-sft-v3"} 1.0
+inferpilot_tpot_seconds_bucket{le="0.01",model="toolalign-sft-v3"} 554.0
+inferpilot_tpot_seconds_bucket{le="0.025",model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_bucket{le="0.05",model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_bucket{le="0.075",model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_bucket{le="0.1",model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_bucket{le="0.25",model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_bucket{le="0.5",model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_bucket{le="0.75",model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_bucket{le="1.0",model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_bucket{le="2.5",model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_bucket{le="5.0",model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_bucket{le="7.5",model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_bucket{le="10.0",model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_bucket{le="+Inf",model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_count{model="toolalign-sft-v3"} 594.0
+inferpilot_tpot_seconds_sum{model="toolalign-sft-v3"} 4.931360280753078
+# HELP inferpilot_tpot_seconds_created Mean time per output token after the first streamed token
+# TYPE inferpilot_tpot_seconds_created gauge
+inferpilot_tpot_seconds_created{model="toolalign-sft-v3"} 1.7881082025387378e+09
+# HELP inferpilot_queue_time_seconds Time waiting for a scheduler worker
+# TYPE inferpilot_queue_time_seconds histogram
+inferpilot_queue_time_seconds_bucket{le="0.005",model="toolalign-sft-v3"} 92.0
+inferpilot_queue_time_seconds_bucket{le="0.01",model="toolalign-sft-v3"} 100.0
+inferpilot_queue_time_seconds_bucket{le="0.025",model="toolalign-sft-v3"} 103.0
+inferpilot_queue_time_seconds_bucket{le="0.05",model="toolalign-sft-v3"} 106.0
+inferpilot_queue_time_seconds_bucket{le="0.075",model="toolalign-sft-v3"} 113.0
+inferpilot_queue_time_seconds_bucket{le="0.1",model="toolalign-sft-v3"} 124.0
+inferpilot_queue_time_seconds_bucket{le="0.25",model="toolalign-sft-v3"} 180.0
+inferpilot_queue_time_seconds_bucket{le="0.5",model="toolalign-sft-v3"} 267.0
+inferpilot_queue_time_seconds_bucket{le="0.75",model="toolalign-sft-v3"} 300.0
+inferpilot_queue_time_seconds_bucket{le="1.0",model="toolalign-sft-v3"} 328.0
+inferpilot_queue_time_seconds_bucket{le="2.5",model="toolalign-sft-v3"} 420.0
+inferpilot_queue_time_seconds_bucket{le="5.0",model="toolalign-sft-v3"} 492.0
+inferpilot_queue_time_seconds_bucket{le="7.5",model="toolalign-sft-v3"} 546.0
+inferpilot_queue_time_seconds_bucket{le="10.0",model="toolalign-sft-v3"} 593.0
+inferpilot_queue_time_seconds_bucket{le="+Inf",model="toolalign-sft-v3"} 594.0
+inferpilot_queue_time_seconds_count{model="toolalign-sft-v3"} 594.0
+inferpilot_queue_time_seconds_sum{model="toolalign-sft-v3"} 1233.2190947999625
+# HELP inferpilot_queue_time_seconds_created Time waiting for a scheduler worker
+# TYPE inferpilot_queue_time_seconds_created gauge
+inferpilot_queue_time_seconds_created{model="toolalign-sft-v3"} 1.7881082025386302e+09
+# HELP inferpilot_tokens_total Estimated or backend-reported tokens
+# TYPE inferpilot_tokens_total counter
+inferpilot_tokens_total{kind="prompt",model="toolalign-sft-v3"} 226710.0
+inferpilot_tokens_total{kind="completion",model="toolalign-sft-v3"} 61002.0
+# HELP inferpilot_tokens_created Estimated or backend-reported tokens
+# TYPE inferpilot_tokens_created gauge
+inferpilot_tokens_created{kind="prompt",model="toolalign-sft-v3"} 1.7881082025387008e+09
+inferpilot_tokens_created{kind="completion",model="toolalign-sft-v3"} 1.78810820253871e+09
+# HELP inferpilot_tenant_tokens_total Backend-reported tokens by hashed tenant identifier
+# TYPE inferpilot_tenant_tokens_total counter
+inferpilot_tenant_tokens_total{kind="prompt",model="toolalign-sft-v3",tenant="7e9f8fd11180"} 226710.0
+inferpilot_tenant_tokens_total{kind="completion",model="toolalign-sft-v3",tenant="7e9f8fd11180"} 61002.0
+# HELP inferpilot_tenant_tokens_created Backend-reported tokens by hashed tenant identifier
+# TYPE inferpilot_tenant_tokens_created gauge
+inferpilot_tenant_tokens_created{kind="prompt",model="toolalign-sft-v3",tenant="7e9f8fd11180"} 1.78810820253872e+09
+inferpilot_tenant_tokens_created{kind="completion",model="toolalign-sft-v3",tenant="7e9f8fd11180"} 1.7881082025387268e+09
+# HELP inferpilot_stream_cancellations_total Streaming requests cancelled by a downstream client
+# TYPE inferpilot_stream_cancellations_total counter
+# HELP inferpilot_backend_ready Backend health by registered model
+# TYPE inferpilot_backend_ready gauge
+# HELP inferpilot_queue_size Current scheduler queue size
+# TYPE inferpilot_queue_size gauge
+inferpilot_queue_size 0.0
+# HELP inferpilot_in_flight_requests Requests executing in a backend
+# TYPE inferpilot_in_flight_requests gauge
+inferpilot_in_flight_requests 0.0
+# HELP inferpilot_reserved_tokens Admission-control token reservations
+# TYPE inferpilot_reserved_tokens gauge
+inferpilot_reserved_tokens 0.0
+# HELP inferpilot_gpu_available Whether NVML GPU metrics are currently available
+# TYPE inferpilot_gpu_available gauge
+inferpilot_gpu_available 1.0
+# HELP inferpilot_gpu_memory_total_bytes Total GPU memory
+# TYPE inferpilot_gpu_memory_total_bytes gauge
+inferpilot_gpu_memory_total_bytes{gpu="0",name="NVIDIA GeForce RTX 4060 Ti"} 8.585740288e+09
+# HELP inferpilot_gpu_memory_used_bytes Used GPU memory
+# TYPE inferpilot_gpu_memory_used_bytes gauge
+inferpilot_gpu_memory_used_bytes{gpu="0",name="NVIDIA GeForce RTX 4060 Ti"} 8.267026432e+09
+# HELP inferpilot_gpu_utilization_ratio GPU utilization from zero to one
+# TYPE inferpilot_gpu_utilization_ratio gauge
+inferpilot_gpu_utilization_ratio{gpu="0",name="NVIDIA GeForce RTX 4060 Ti"} 0.99

@@ -1,0 +1,85 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Gateway QPS",
+      "id": 1,
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0},
+      "targets": [{"expr": "sum(rate(inferpilot_requests_total[1m]))", "legendFormat": "QPS", "refId": "A"}]
+    },
+    {
+      "type": "stat",
+      "title": "Error Rate",
+      "id": 2,
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 0},
+      "fieldConfig": {"defaults": {"unit": "percentunit"}},
+      "targets": [{"expr": "sum(rate(inferpilot_requests_total{status!=\"ok\"}[5m])) / clamp_min(sum(rate(inferpilot_requests_total[5m])), 0.000001)", "legendFormat": "error", "refId": "A"}]
+    },
+    {
+      "type": "stat",
+      "title": "Queue / In Flight",
+      "id": 3,
+      "gridPos": {"h": 6, "w": 6, "x": 12, "y": 0},
+      "targets": [
+        {"expr": "inferpilot_queue_size", "legendFormat": "queue", "refId": "A"},
+        {"expr": "inferpilot_in_flight_requests", "legendFormat": "in flight", "refId": "B"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Reserved Tokens",
+      "id": 4,
+      "gridPos": {"h": 6, "w": 6, "x": 18, "y": 0},
+      "targets": [{"expr": "inferpilot_reserved_tokens", "legendFormat": "tokens", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "P95 E2E / TTFT / TPOT",
+      "id": 5,
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 6},
+      "fieldConfig": {"defaults": {"unit": "s"}},
+      "targets": [
+        {"expr": "histogram_quantile(0.95, sum(rate(inferpilot_request_latency_seconds_bucket[5m])) by (le, model))", "legendFormat": "E2E {{model}}", "refId": "A"},
+        {"expr": "histogram_quantile(0.95, sum(rate(inferpilot_ttft_seconds_bucket[5m])) by (le, model))", "legendFormat": "TTFT {{model}}", "refId": "B"},
+        {"expr": "histogram_quantile(0.95, sum(rate(inferpilot_tpot_seconds_bucket[5m])) by (le, model))", "legendFormat": "TPOT {{model}}", "refId": "C"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Token Throughput by Model",
+      "id": 6,
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 6},
+      "targets": [{"expr": "sum(rate(inferpilot_tokens_total[1m])) by (model, kind)", "legendFormat": "{{model}} {{kind}}", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "GPU Memory / Utilization",
+      "id": 7,
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 15},
+      "fieldConfig": {"defaults": {"unit": "percentunit", "min": 0, "max": 1}},
+      "targets": [
+        {"expr": "inferpilot_gpu_memory_used_bytes / inferpilot_gpu_memory_total_bytes", "legendFormat": "memory {{name}}", "refId": "A"},
+        {"expr": "inferpilot_gpu_utilization_ratio", "legendFormat": "utilization {{name}}", "refId": "B"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Tenant Token Rate",
+      "id": 8,
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 15},
+      "targets": [{"expr": "sum(rate(inferpilot_tenant_tokens_total[5m])) by (tenant, model)", "legendFormat": "{{tenant}} {{model}}", "refId": "A"}]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "tags": ["inferpilot", "llm-inference"],
+  "templating": {"list": []},
+  "time": {"from": "now-30m", "to": "now"},
+  "timezone": "browser",
+  "title": "InferPilot Overview",
+  "uid": "inferpilot-overview",
+  "version": 1
+}

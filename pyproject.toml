@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inferpilot"
+version = "0.4.0"
+description = "A CPU-runnable OpenAI-compatible inference gateway and scheduling lab."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "httpx>=0.27,<1",
+  "nvidia-ml-py>=12,<14",
+  "prometheus-client>=0.20,<1",
+  "pydantic>=2.7,<3",
+  "PyYAML>=6.0,<7",
+  "redis>=5,<8",
+  "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9",
+  "pytest-asyncio>=0.23,<1",
+  "ruff>=0.12,<1",
+]
+transformers = [
+  "torch>=2.2",
+  "transformers>=4.45",
+]
+
+[project.scripts]
+inferpilot = "inferpilot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+addopts = "--basetemp=.pytest-tmp-inferpilot"
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

@@ -1,0 +1,12 @@
+version: 1
+models:
+  mock-gpt:
+    backend: mock
+    delay_seconds: 0.005
+
+  # Example upstream vLLM model. Uncomment after starting vLLM separately.
+  # qwen3-vllm:
+  #   backend: vllm
+  #   base_url: http://host.docker.internal:8001
+  #   upstream_model: Qwen/Qwen3-0.6B
+  #   timeout_seconds: 60

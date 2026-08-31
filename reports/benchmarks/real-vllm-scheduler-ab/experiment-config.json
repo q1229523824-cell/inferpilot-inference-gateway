@@ -1,0 +1,64 @@
+{
+  "date": "2026-08-31",
+  "purpose": "Compare InferPilot FIFO, Shortest-Token-First, Shortest-Aging, and quota-fair admission-facing schedulers on a real vLLM backend.",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Ti",
+    "vram_mib": 8188,
+    "driver": "591.74"
+  },
+  "backend": {
+    "engine": "vLLM",
+    "version": "0.28.0",
+    "base_model": "Qwen3-0.6B",
+    "served_adapter": "toolalign-sft-v3",
+    "quantization": "bitsandbytes",
+    "gpu_memory_utilization": 0.72,
+    "max_model_len": 2048,
+    "max_num_seqs": 4,
+    "endpoint": "http://127.0.0.1:8001"
+  },
+  "gateway": {
+    "endpoint": "http://127.0.0.1:8021",
+    "scheduler_workers": 4,
+    "strategies": ["fifo", "shortest", "shortest_aging", "quota_fair"],
+    "aging_max_wait_seconds": 2.0,
+    "fair_short_token_threshold": 768,
+    "fair_short_quota": 3,
+    "scheduler_max_queue": 256,
+    "admission_max_tokens": 1000000,
+    "admission_max_request_tokens": 4096,
+    "admission_max_requests": 256,
+    "rate_per_second": 1000,
+    "rate_burst": 1000,
+    "request_timeout_seconds": 120
+  },
+  "workload": {
+    "file": "benchmarks/workloads/real-vllm-mixed.jsonl",
+    "sha256": "4ba1a0b71819ebbf983b0c3bc227ff4c0f411045320718d7c6e5fb3c16bc8ee6",
+    "classes": {
+      "short": {"input_char_budget": 128, "calibrated_prompt_tokens": 86, "max_tokens": 32, "single_request_ms": 352.3},
+      "medium": {"input_char_budget": 512, "calibrated_prompt_tokens": 320, "max_tokens": 96, "single_request_ms": 669.3},
+      "long": {"input_char_budget": 1200, "calibrated_prompt_tokens": 739, "max_tokens": 192, "single_request_ms": 1297.1}
+    },
+    "concurrencies": [8, 16, 32],
+    "requests_per_class_per_run": 20,
+    "warmup_requests_per_class_per_scenario": 2,
+    "seeds": [20260831, 20260832, 20260833],
+    "timed_requests_per_variant": 540,
+    "timed_requests_total": 2160,
+    "stream": true
+  },
+  "fairness_controls": [
+    "Same model server and gateway capacity settings.",
+    "Only scheduler strategy changes between variants.",
+    "Same workload SHA-256, concurrency matrix, request count, and warm-up count.",
+    "Matched fixed shuffle seed and verified arrival-trace SHA-256 for every A/B/C/D pair.",
+    "Three repetitions retained as raw JSONL samples."
+  ],
+  "limitations": [
+    "Single local GPU and one model/adapter only.",
+    "Variants were collected sequentially rather than alternating A/B/C/D order.",
+    "The vLLM server was restarted before Aging runs, with the same model and capacity arguments; this introduces a possible run-order effect.",
+    "Input budgets are InferPilot's conservative CJK character-based estimates; calibrated model token counts are recorded separately."
+  ]
+}

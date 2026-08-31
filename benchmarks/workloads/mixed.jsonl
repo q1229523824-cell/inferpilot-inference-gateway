@@ -1,0 +1,3 @@
+{"name":"short","seed":"短请求性能测试。","target_input_tokens":128,"max_tokens":64,"priority":"high"}
+{"name":"medium","seed":"中等上下文推理性能测试。","target_input_tokens":512,"max_tokens":256,"priority":"normal"}
+{"name":"long","seed":"长上下文推理性能与排队测试。","target_input_tokens":2048,"max_tokens":512,"priority":"low"}

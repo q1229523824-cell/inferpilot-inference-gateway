@@ -1,0 +1,354 @@
+{
+  "manifest": {
+    "run_id": "fifo-r1",
+    "created_at": "2026-08-30T16:39:43.754958+00:00",
+    "url": "http://127.0.0.1:8021/v1/chat/completions",
+    "model": "toolalign-sft-v3",
+    "stream": true,
+    "concurrencies": [
+      8,
+      16,
+      32
+    ],
+    "requests_per_case": 20,
+    "arrival_seed": 20260831,
+    "warmup_requests_per_case": 2,
+    "timeout_seconds": 120.0,
+    "workload": "benchmarks\\workloads\\real-vllm-mixed.jsonl",
+    "workload_sha256": "4ba1a0b71819ebbf983b0c3bc227ff4c0f411045320718d7c6e5fb3c16bc8ee6",
+    "cases": [
+      {
+        "name": "short",
+        "prompt": "<recorded in workload or generated deterministically>",
+        "target_input_tokens": 128,
+        "max_tokens": 32,
+        "priority": "normal"
+      },
+      {
+        "name": "medium",
+        "prompt": "<recorded in workload or generated deterministically>",
+        "target_input_tokens": 512,
+        "max_tokens": 96,
+        "priority": "normal"
+      },
+      {
+        "name": "long",
+        "prompt": "<recorded in workload or generated deterministically>",
+        "target_input_tokens": 1200,
+        "max_tokens": 192,
+        "priority": "normal"
+      }
+    ],
+    "git_commit": null,
+    "python": "3.14.6",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "results": [
+    {
+      "concurrency": 8,
+      "arrival_seed": 20260831,
+      "arrival_trace_sha256": "9a744bf08545747b0da4b4d6e838a2516a7e947dfe2648f39ce91752e6b515a5",
+      "summary": {
+        "requests": 60,
+        "successes": 60,
+        "errors": 0,
+        "error_rate": 0.0,
+        "error_codes": {},
+        "elapsed_seconds": 17.6166,
+        "qps": 3.406,
+        "output_tokens_per_second": 349.387,
+        "latency_p50_ms": 2294.646,
+        "latency_p95_ms": 3816.013,
+        "latency_p99_ms": 4022.124,
+        "queue_p95_ms": 1852.681,
+        "ttft_p95_ms": 1947.403,
+        "tpot_p95_ms": 12.188,
+        "latency_mean_ms": 2238.483,
+        "prompt_tokens": 22900,
+        "completion_tokens": 6155,
+        "by_case": {
+          "long": {
+            "requests": 20,
+            "successes": 20,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_codes": {},
+            "elapsed_seconds": 17.6166,
+            "qps": 1.135,
+            "output_tokens_per_second": 204.069,
+            "latency_p50_ms": 3072.423,
+            "latency_p95_ms": 4022.124,
+            "latency_p99_ms": 4157.906,
+            "queue_p95_ms": 1980.242,
+            "ttft_p95_ms": 2021.239,
+            "tpot_p95_ms": 11.39,
+            "latency_mean_ms": 3152.473,
+            "prompt_tokens": 14780,
+            "completion_tokens": 3595,
+            "by_case": {}
+          },
+          "medium": {
+            "requests": 20,
+            "successes": 20,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_codes": {},
+            "elapsed_seconds": 17.6166,
+            "qps": 1.135,
+            "output_tokens_per_second": 108.988,
+            "latency_p50_ms": 2294.646,
+            "latency_p95_ms": 2943.087,
+            "latency_p99_ms": 2970.191,
+            "queue_p95_ms": 1834.513,
+            "ttft_p95_ms": 1934.789,
+            "tpot_p95_ms": 12.188,
+            "latency_mean_ms": 2281.826,
+            "prompt_tokens": 6400,
+            "completion_tokens": 1920,
+            "by_case": {}
+          },
+          "short": {
+            "requests": 20,
+            "successes": 20,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_codes": {},
+            "elapsed_seconds": 17.6166,
+            "qps": 1.135,
+            "output_tokens_per_second": 36.329,
+            "latency_p50_ms": 1163.007,
+            "latency_p95_ms": 2015.877,
+            "latency_p99_ms": 2226.834,
+            "queue_p95_ms": 1566.645,
+            "ttft_p95_ms": 1651.73,
+            "tpot_p95_ms": 12.91,
+            "latency_mean_ms": 1281.151,
+            "prompt_tokens": 1720,
+            "completion_tokens": 640,
+            "by_case": {}
+          }
+        }
+      },
+      "gpu_before": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Ti",
+          "memory_total_mib": 8188.0,
+          "memory_used_mib": 7605.0,
+          "utilization_percent": 8.0
+        }
+      ],
+      "gpu_after": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Ti",
+          "memory_total_mib": 8188.0,
+          "memory_used_mib": 7630.0,
+          "utilization_percent": 97.0
+        }
+      ]
+    },
+    {
+      "concurrency": 16,
+      "arrival_seed": 20260831,
+      "arrival_trace_sha256": "9a744bf08545747b0da4b4d6e838a2516a7e947dfe2648f39ce91752e6b515a5",
+      "summary": {
+        "requests": 60,
+        "successes": 60,
+        "errors": 0,
+        "error_rate": 0.0,
+        "error_codes": {},
+        "elapsed_seconds": 15.5225,
+        "qps": 3.865,
+        "output_tokens_per_second": 391.303,
+        "latency_p50_ms": 3829.266,
+        "latency_p95_ms": 5418.389,
+        "latency_p99_ms": 5521.382,
+        "queue_p95_ms": 3877.021,
+        "ttft_p95_ms": 3960.796,
+        "tpot_p95_ms": 10.851,
+        "latency_mean_ms": 3538.296,
+        "prompt_tokens": 22900,
+        "completion_tokens": 6074,
+        "by_case": {
+          "long": {
+            "requests": 20,
+            "successes": 20,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_codes": {},
+            "elapsed_seconds": 15.5225,
+            "qps": 1.288,
+            "output_tokens_per_second": 226.381,
+            "latency_p50_ms": 4579.548,
+            "latency_p95_ms": 5521.382,
+            "latency_p99_ms": 5888.123,
+            "queue_p95_ms": 3705.913,
+            "ttft_p95_ms": 3740.006,
+            "tpot_p95_ms": 10.149,
+            "latency_mean_ms": 4350.556,
+            "prompt_tokens": 14780,
+            "completion_tokens": 3514,
+            "by_case": {}
+          },
+          "medium": {
+            "requests": 20,
+            "successes": 20,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_codes": {},
+            "elapsed_seconds": 15.5225,
+            "qps": 1.288,
+            "output_tokens_per_second": 123.691,
+            "latency_p50_ms": 3947.05,
+            "latency_p95_ms": 4850.42,
+            "latency_p99_ms": 5075.517,
+            "queue_p95_ms": 3877.021,
+            "ttft_p95_ms": 3960.796,
+            "tpot_p95_ms": 10.319,
+            "latency_mean_ms": 3622.793,
+            "prompt_tokens": 6400,
+            "completion_tokens": 1920,
+            "by_case": {}
+          },
+          "short": {
+            "requests": 20,
+            "successes": 20,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_codes": {},
+            "elapsed_seconds": 15.5225,
+            "qps": 1.288,
+            "output_tokens_per_second": 41.23,
+            "latency_p50_ms": 3105.341,
+            "latency_p95_ms": 4114.236,
+            "latency_p99_ms": 4386.802,
+            "queue_p95_ms": 3776.892,
+            "ttft_p95_ms": 3864.17,
+            "tpot_p95_ms": 11.088,
+            "latency_mean_ms": 2641.539,
+            "prompt_tokens": 1720,
+            "completion_tokens": 640,
+            "by_case": {}
+          }
+        }
+      },
+      "gpu_before": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Ti",
+          "memory_total_mib": 8188.0,
+          "memory_used_mib": 7630.0,
+          "utilization_percent": 97.0
+        }
+      ],
+      "gpu_after": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Ti",
+          "memory_total_mib": 8188.0,
+          "memory_used_mib": 7630.0,
+          "utilization_percent": 98.0
+        }
+      ]
+    },
+    {
+      "concurrency": 32,
+      "arrival_seed": 20260831,
+      "arrival_trace_sha256": "9a744bf08545747b0da4b4d6e838a2516a7e947dfe2648f39ce91752e6b515a5",
+      "summary": {
+        "requests": 60,
+        "successes": 60,
+        "errors": 0,
+        "error_rate": 0.0,
+        "error_codes": {},
+        "elapsed_seconds": 14.7229,
+        "qps": 4.075,
+        "output_tokens_per_second": 416.495,
+        "latency_p50_ms": 7008.235,
+        "latency_p95_ms": 8324.557,
+        "latency_p99_ms": 8376.294,
+        "queue_p95_ms": 6997.135,
+        "ttft_p95_ms": 7073.339,
+        "tpot_p95_ms": 11.155,
+        "latency_mean_ms": 5730.814,
+        "prompt_tokens": 22900,
+        "completion_tokens": 6132,
+        "by_case": {
+          "long": {
+            "requests": 20,
+            "successes": 20,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_codes": {},
+            "elapsed_seconds": 14.7229,
+            "qps": 1.358,
+            "output_tokens_per_second": 242.616,
+            "latency_p50_ms": 7579.832,
+            "latency_p95_ms": 8376.294,
+            "latency_p99_ms": 8606.671,
+            "queue_p95_ms": 6841.827,
+            "ttft_p95_ms": 6877.962,
+            "tpot_p95_ms": 9.299,
+            "latency_mean_ms": 6332.885,
+            "prompt_tokens": 14780,
+            "completion_tokens": 3572,
+            "by_case": {}
+          },
+          "medium": {
+            "requests": 20,
+            "successes": 20,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_codes": {},
+            "elapsed_seconds": 14.7229,
+            "qps": 1.358,
+            "output_tokens_per_second": 130.409,
+            "latency_p50_ms": 7008.235,
+            "latency_p95_ms": 7975.348,
+            "latency_p99_ms": 8300.157,
+            "queue_p95_ms": 6927.773,
+            "ttft_p95_ms": 7019.648,
+            "tpot_p95_ms": 10.224,
+            "latency_mean_ms": 5703.367,
+            "prompt_tokens": 6400,
+            "completion_tokens": 1920,
+            "by_case": {}
+          },
+          "short": {
+            "requests": 20,
+            "successes": 20,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_codes": {},
+            "elapsed_seconds": 14.7229,
+            "qps": 1.358,
+            "output_tokens_per_second": 43.47,
+            "latency_p50_ms": 6958.783,
+            "latency_p95_ms": 7451.088,
+            "latency_p99_ms": 7651.4,
+            "queue_p95_ms": 6997.135,
+            "ttft_p95_ms": 7073.339,
+            "tpot_p95_ms": 11.421,
+            "latency_mean_ms": 5156.19,
+            "prompt_tokens": 1720,
+            "completion_tokens": 640,
+            "by_case": {}
+          }
+        }
+      },
+      "gpu_before": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Ti",
+          "memory_total_mib": 8188.0,
+          "memory_used_mib": 7630.0,
+          "utilization_percent": 98.0
+        }
+      ],
+      "gpu_after": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Ti",
+          "memory_total_mib": 8188.0,
+          "memory_used_mib": 7642.0,
+          "utilization_percent": 99.0
+        }
+      ]
+    }
+  ]
+}

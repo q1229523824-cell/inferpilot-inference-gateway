@@ -1,0 +1,3 @@
+{"name":"short","seed":"请分析这段推理网关性能测试文本并总结性能风险：","target_input_tokens":128,"max_tokens":32,"priority":"normal"}
+{"name":"medium","seed":"请分析这段推理网关性能测试文本并总结性能风险：","target_input_tokens":512,"max_tokens":96,"priority":"normal"}
+{"name":"long","seed":"请分析这段推理网关性能测试文本并总结性能风险：","target_input_tokens":1200,"max_tokens":192,"priority":"normal"}
